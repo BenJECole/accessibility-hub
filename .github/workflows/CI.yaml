@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+  workflow_dispatch:
+
+env:
+  NEXT_PUBLIC_WIX_CLIENT_ID: ${{ secrets.TESTING_WIX_CLIENT_ID}}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [20.x, 22.x]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use pnpm V10
+        uses: pnpm/action-setup@v4
+        with: { version: 10 }
+
+      - name: Use Node ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Run type checker
+        run: pnpm exec tsc --noEmit
+
+      - name: Run linter
+        run: pnpm lint
+
+      - name: Run tests
+        run: npm test
+
+      - name: Static build
+        run: pnpm next build

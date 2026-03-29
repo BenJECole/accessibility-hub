@@ -1,0 +1,16 @@
+{
+    "entryPoints": [
+        "src"
+    ],
+    "entryPointStrategy": "expand",
+    "out": "out",
+    "cleanOutputDir": true,
+    "exclude": [
+        "**/*.test.ts",
+        "node_modules"
+    ],
+    "tsconfig": "./tsconfig.json",
+    "includeVersion": true,
+    "githubPages": true,
+    "readme": "README.md"
+}

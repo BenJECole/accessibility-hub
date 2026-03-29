@@ -1,0 +1,203 @@
+@reference "tailwindcss";
+
+/* ======================================================
+   1) HOME PAGE — DARK MODE
+   These target Ricos paragraph containers safely.
+====================================================== */
+
+@layer components {
+    :root.dark .ricos-home .P5Fqi {
+        --ricos-custom-p-color: #ffffff !important;
+        --ricos-text-color: #ffffff !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .ricos-home .P5Fqi {
+            --ricos-custom-p-color: #ffffff !important;
+            --ricos-text-color: #ffffff !important;
+        }
+    }
+}
+
+/* ======================================================
+   2) HOME PAGE — RESPONSIVE PARAGRAPH FONT SIZE
+   IMPORTANT:
+   - Must be OUTSIDE @layer
+   - Must use !important
+   - Must target actual <p> tags
+====================================================== */
+
+/* Base (mobile) */
+/* Mobile */
+.ricos-home .ricos-main p {
+    font-size: 1rem !important;
+    line-height: 1.6;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    .ricos-home .ricos-main p {
+        font-size: 1.125rem !important;
+    }
+}
+
+/* Laptop */
+@media (min-width: 1024px) {
+    .ricos-home .ricos-main p {
+        font-size: 1rem !important;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1280px) {
+
+    .ricos-home,
+    .ricos-main p {
+        font-size: 1.25rem !important;
+    }
+}
+
+/*  Large Screens */
+@media (min-width: 1536px) {
+    .ricos-home .ricos-main p {
+        font-size: 2rem !important;
+    }
+}
+
+/* Very Large / 4K */
+@media (min-width: 3840px) {
+
+    .ricos-home,
+    .ricos-main p {
+        font-size: 3rem !important;
+    }
+}
+
+/* ======================================================
+   3) HOME PAGE — RESPONSIVE H2
+====================================================== */
+
+/* Base */
+.ricos-home h2 {
+    @apply relative font-extrabold mb-5;
+    font-size: 1.5rem !important;
+    /* 32px */
+}
+
+.ricos-home h2::after {
+    content: "";
+    @apply block w-[65px] h-[5px] bg-[#70cbf2] mt-1;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    .ricos-home h2 {
+        font-size: 2rem !important;
+        /* 40px */
+    }
+}
+
+/* Desktop */
+@media (min-width: 1280px) {
+    .ricos-home h2 {
+        font-size: 2.75rem !important;
+        /* 48px */
+    }
+}
+
+/* Large / 4K */
+@media (min-width: 1536px) {
+    .ricos-home h2 {
+        font-size: 3.5rem !important;
+        /* 56px */
+    }
+}
+
+/* Very Large / 4K */
+@media (min-width: 3840px) {
+    .ricos-home h2 {
+        font-size: 4rem !important;
+        /* 56px */
+    }
+}
+
+/* ======================================================
+   4) ABOUT PAGE — DARK MODE
+====================================================== */
+
+@layer components {
+    :root.dark .ricos-main .P5Fqi {
+        --ricos-custom-p-color: #ffffff !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .ricos-main .P5Fqi {
+            --ricos-custom-p-color: #ffffff !important;
+        }
+    }
+}
+
+/* ======================================================
+   5) ABOUT PAGE — TYPOGRAPHY
+====================================================== */
+
+/* .ricos-main h1 {
+    @apply font-bold leading-tight;
+} */
+
+/* .ricos-main h2 {
+    @apply leading-snug;
+} */
+
+/* ======================================================
+   6) SUPPORT SECTION — DARK MODE + STYLING
+====================================================== */
+
+@layer components {
+    :root.dark .ricos-support {
+        background: #042A38;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .ricos-support {
+            background: #042A38;
+        }
+    }
+}
+
+.ricos-support {
+    @apply bg-[#083a4d];
+}
+
+.ricos-support h1 {
+    @apply leading-tight text-white font-bold font-sans;
+    font-size: 3rem !important;
+}
+
+.ricos-support h2 {
+    @apply text-[2.5rem] text-white leading-tight font-extrabold font-sans pb-10;
+}
+
+.ricos-support h3 {
+    @apply text-2xl text-white font-semibold;
+}
+
+.ricos-support h4 {
+    @apply text-xl text-white font-semibold;
+}
+
+.ricos-support p {
+    @apply text-white leading-relaxed ml-20;
+}
+
+.ricos-support span {
+    @apply text-white;
+}
+
+.ricos-support a {
+    @apply text-white;
+}
+
+.ricos-support .copyright {
+    @apply m-0;
+}
